@@ -1,0 +1,23 @@
+services:
+  minithink:
+    build: .
+    image: llama-cpp-cuda:minithink
+    container_name: minithink
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    ports:
+      - "52342:52342"
+    volumes:
+      - "/mnt/d/backups/from lr 3/AI models and training data/unsloth/Qwen3.8-27B-GGUF:/models:ro"
+      - .env:/app/.env:ro
+      - ./wireguard/wg0.conf.template:/etc/wireguard/wg0.conf.template:ro
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
