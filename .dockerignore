@@ -1,0 +1,6 @@
+models/
+.env
+.git
+.gitattributes
+.gitignore
+docker-compose.yml

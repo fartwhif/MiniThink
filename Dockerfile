@@ -1,4 +1,4 @@
-FROM nvidia/cuda:13.3.0-devel-ubuntu24.04 AS build
+FROM nvidia/cuda:13.2.1-devel-ubuntu24.04 AS build
 
 RUN apt-get update && apt-get install -y git cmake build-essential libcurl4-openssl-dev \
     && rm -rf /var/lib/apt/lists/*
@@ -20,7 +20,7 @@ RUN cmake -B build \
     -DCMAKE_BUILD_TYPE=Release \
     && cmake --build build --config Release -j$(nproc)
 
-FROM nvidia/cuda:13.3.0-runtime-ubuntu24.04
+FROM nvidia/cuda:13.2.1-runtime-ubuntu24.04
 RUN apt-get update && apt-get install -y libgomp1 wireguard iproute2 && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /src/build/bin/ ./
